@@ -7,7 +7,6 @@
 #### 这样如果想要返回null的时候，就返回一个没有元素的数组。就能避免许多不必要的NullPointerException
 ### 6、优先使用String.valueOf（）方法代替toString（）
 #### 当程序代码需要对象的字符串表示形式时，请避免使用该对象的toString方法。如果你的对象的引用等于null，NullPointerException则会抛出，使用静态String.valueOf方法，该方法不会抛出任何异常并打印"null"
-# NullPointerException出现的几种原因
 ### 7、接口类型的对象没有用具体的类初始化，比如：
 ` Map map // 会报错
   Map map = new Map(); //则不会报错了`
