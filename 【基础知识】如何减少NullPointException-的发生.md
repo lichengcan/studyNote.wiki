@@ -1,7 +1,8 @@
 # 解决办法
 ### 1 声明变量时最好给它分配好内存空间，给予赋值
 ### 2 做好该异常的处理，进行判断先： `if (str !=null && str!=""){ …}`
-### 3 判断一个String的实例s是否等于“a”时，不要写成`s.equals(“a”)`，这样容易抛NullPointerException，而写成`"a".equals(s)`就可以避免这个问题。
+### 3 判断一个String的实例s是否等于“a”时，不要写成`s.equals(“a”)`，
+这样容易抛NullPointerException，而写成`"a".equals(s)`就可以避免这个问题。
 ### 4 对变量先进行判空后再进行操作更好，尽量避免返回null
 ### 5 方法的返回值不要定义成为一般的类型，用数组。
 #### 这样如果想要返回null的时候，就返回一个没有元素的数组。就能避免许多不必要的NullPointerException
