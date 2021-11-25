@@ -1,6 +1,6 @@
-异常-编译时检测异常和运行时异常的区别&throw和throws的区别
-1.一种是编译时被检测异常（throws）
-2.运行时异常（throw）。Exception的子类中runtimeException和其子类。这种问题一般不处理，直接编译通过，在运行时让调用时的程序强制停止。
+## 1 异常-编译时检测异常和运行时异常的区别&throw和throws的区别
+### 1.1一种是编译时被检测异常（throws）
+### 1.2运行时异常（throw）。Exception的子类中runtimeException和其子类。这种问题一般不处理，直接编译通过，在运行时让调用时的程序强制停止。
 `try尝试
 {
 　　需要被检测异常的代码
@@ -15,7 +15,7 @@ finally最终化
 　　一定会被执行的代码
 }`
 
-## 异常-异常处理原则
+## 2 异常-异常处理原则
 `异常就是问题，JAVA对一些常见的问题已经弄好了，拿来用就好了。
 
 如果，个别问题只在你自己的项目里出现，并且JAVA里没有这类问题，那就需要自己描述该问题。
@@ -27,7 +27,7 @@ finally最终化
 3.什么时候catch，什么时候throws？功能内容可以解决，用catch，解决不了，用throws告诉调用者，有调用者解决。
 
 4.如果一个功能抛出了多个异常，那么调用时必须有对应多个catch进行针对性的处理。`
-## finally为一定会执行的代码，只有一种情况，finally不会执行。
+## 3 finally为一定会执行的代码，只有一种情况，finally不会执行。
 `try
 {
 检测代码
@@ -43,7 +43,7 @@ finally  通常用于关闭（释放）资源
 }
 System.out.println("catch中写有return，finally外的代码将不会执行，确切的说，就是直接退出了整个方法");`
 
-## try-catch-finally代码块组合特点：
+## 4 try-catch-finally代码块组合特点：
 
 `1.try-catch-finally常见组合体
 
