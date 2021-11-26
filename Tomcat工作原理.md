@@ -19,4 +19,4 @@ tomcat
 * |---work：存放jsp编译后产生的class文件；
 
 # 3 Tomcat启动过程图
-
+![tomcat启动过程图](https://github.com/melan0228/studyNote/blob/main/study/image/tomcat%E5%B7%A5%E4%BD%9C%E5%8E%9F%E7%90%86.png)
