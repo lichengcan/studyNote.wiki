@@ -7,13 +7,16 @@
 
 `3、Tomcat可以运行起来，并调用写好的方法。那么，Tomcat一定有一个main方法。对于Tomcat而言，它并不知道用户会有什么样的方法，这些都只是在项目被部署进webapp下后才确定的。`
 
-二、Tomcat目录
-`tomcat`
-`|---bin Tomcat：存放启动和关闭tomcat脚本`
-`|---conf Tomcat：存放不同的配置文件（server.xml和web.xml）`
-`|---doc：存放Tomcat文档`
-`|---lib/japser/common：存放Tomcat运行需要的库文件（JARS）`
-`|---logs：存放Tomcat执行时的LOG文件`
-`|---src：存放Tomcat的源代码`
-`|---webapps：Tomcat的主要Web发布目录（包括应用程序示例）`
-`|---work：存放jsp编译后产生的class文件`
+# 2 Tomcat目录
+tomcat
+* |---bin Tomcat：存放启动和关闭tomcat脚本；
+* |---conf Tomcat：存放不同的配置文件（server.xml和web.xml）；
+* |---doc：存放Tomcat文档；
+* |---lib/japser/common：存放Tomcat运行需要的库文件（JARS）；
+* |---logs：存放Tomcat执行时的LOG文件；
+* |---src：存放Tomcat的源代码；
+* |---webapps：Tomcat的主要Web发布目录（包括应用程序示例）；
+* |---work：存放jsp编译后产生的class文件；
+
+# 3 Tomcat启动过程图
+
