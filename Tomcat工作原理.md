@@ -19,5 +19,15 @@ tomcat
 * |---work：存放jsp编译后产生的class文件；
 
 # 3 Tomcat启动过程图
-![tomcat启动过程图](https://github.com/melan0228/studyNote/blob/main/study/image/tomcat%E5%B7%A5%E4%BD%9C%E5%8E%9F%E7%90%86.png)
-[tomcat](https://github.com/melan0228/studyNote/blob/main/study/image/tomcat%E5%B7%A5%E4%BD%9C%E5%8E%9F%E7%90%86.png)
+![tomcat启动过程图](http://192.168.3.73:9000/training/SoftwareDevCamps/-/blob/main/image/tomcat%E8%BF%90%E8%A1%8C%E5%9B%BE.jpeg)
+
+3.1 启动从 Tomcat 提供的 start.sh 脚本开始，shell 脚本会调用 Bootstrap 的 main 方法，实际 调用了 Catalina 相应的 load、start 方法。
+
+3.2 load 方法会通过 Digester 进行 config/server.xml 的解析，在解析的过程中会根据 xml 中的关系 和配置信息来创建容器，并设置相关的属性。接着 Catalina 会调用 StandardServer 的 init 和 start 方法进行容器的初始化和启动。
+
+3.3 按照 xml 的配置关系，server 的子元素是 service，service 的子元素是顶层容器 Engine，每层容器有持有自己的子容器，而这些元素都实现了生命周期管理 的各个方法，因此就很容易的完成整个容器的启动、关闭等生命周期的管理。
+
+3.4 StandardServer 完成 init 和 start 方法调用后，会一直监听来自 8005 端口(可配置)，如果接收 到 shutdown 命令，则会退出循环监听，执行后续的 stop 和 destroy 方法，完成 Tomcat 容器的 关闭。同时也会调用 JVM 的 Runtime.getRuntime()﴿.addShutdownHook 方法，在虚拟机意外退 出的时候来关闭容器。
+
+3.5 所有容器都是继承自 ContainerBase，基类中封装了容器中的重复工作，负责启动容器相关的组 件 Loader、Logger、Manager、Cluster、Pipeline，启动子容器(线程池并发启动子容器，通过 线程池 submit 多个线程，调用后返回 Future 对象，线程内部启动子容器，接着调用 Future 对象 的 get 方法来等待执行结果)。
+
