@@ -12,7 +12,7 @@
 #### 7 接口类型的对象没有用具体的类初始化，比如：
 ` Map map // 会报错
   Map map = new Map(); //则不会报错了`
-###$ 8 class被声明了类型， 默认 class = null; 
+#### 8 class被声明了类型， 默认 class = null; 
 `这样在调用class中方法的时候系统只能给你个空指针异常， 给其实例化就好了：class = new Class();`
  
 ##### 参考链接 https://yichun.blog.csdn.net/article/details/94589868?spm=1001.2101.3001.6650.3&utm_medium=distribute.pc_relevant.none-task-blog-2%7Edefault%7ECTRLIST%7Edefault-3.nonecase&depth_1-utm_source=distribute.pc_relevant.none-task-blog-2%7Edefault%7ECTRLIST%7Edefault-3.nonecase
