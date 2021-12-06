@@ -2,23 +2,40 @@
 * 是 JDK 5 中引入的一个新特性, 泛型提供了编译时类型安全检测机制，该机制允许程序员在编译时检测到非法的类型。泛型的本质是参数化类型，也就是说所操作的数据类型被指定为一个参数。
 * Java 的泛型是伪泛型，这是因为 Java 在运行期间，所有的泛型信息都会被擦掉，这也就是通常所说类型擦除 。
  
-List<Integer> list = new ArrayList<>();
+1. List<Integer> list = new ArrayList<>();
 
-list.add(12);
-//这里直接添加会报错
-list.add("a");
-Class<? extends List> clazz = list.getClass();
-Method add = clazz.getDeclaredMethod("add", Object.class);
-//但是通过反射添加是可以的
-//这就说明在运行期间所有的泛型信息都会被擦掉
-add.invoke(list, "kl");
-System.out.println(list);
+1. list.add(12);
+1. //这里直接添加会报错
+1. list.add("a");
+1. Class<? extends List> clazz = list.getClass();
+1. Method add = clazz.getDeclaredMethod("add", Object.class);
+1. //但是通过反射添加是可以的
+1. //这就说明在运行期间所有的泛型信息都会被擦掉
+1. add.invoke(list, "kl");
+1. System.out.println(list);
 
 ***
-== 和 equals() 的区别
+## == 和 equals() 的区别
 == 对于基本类型和引用类型的作用效果是不同的：
 
-对于基本数据类型来说，== 比较的是值。
-对于引用数据类型来说，== 比较的是对象的内存地址。
-因为 Java 只有值传递，所以，对于 == 来说，不管是比较基本数据类型，还是引用数据类型的变量，其本质比较的都是值，只是引用类型变量存的值是对象的地址。
+1. 对于基本数据类型来说，== 比较的是值。
+1. 对于引用数据类型来说，== 比较的是对象的内存地址。
+1. 因为 Java 只有值传递，所以，对于 == 来说，不管是比较基本数据类型，还是引用数据类型的变量，其本质比较的都是值，只是引用类型变量存的值是对象的地址。
+
+***
+
 ## 包装类型不赋值就是 Null ，而基本类型有默认值且不是 Null。
+
+***
+## 拆箱和装箱
+1. 拆箱 Integer i = 10 等价于 Integer i = Integer.valueOf(10)
+1. 装箱 int n = i 等价于 int n = i.intValue();
+1. 记住：所有整型包装类对象之间值的比较，全部使用 equals 方法比较。
+***
+从变量在内存中的存储方式来看,如果成员变量是使用 static 修饰的，那么这个成员变量是属于类的，如果没有使用 static 修饰，这个成员变量是属于实例的。而对象存在于堆内存，局部变量则存在于栈内存。
+
+*** 
+### 引用对象和实例对象
+1. new 运算符，new 创建对象实例（对象实例在堆内存中），对象引用指向对象实例（对象引用存放在栈内存中）。
+1. 对象的相等，比的是内存中存放的内容是否相等。而引用相等，比较的是他们指向的内存地址是否相等。
+
