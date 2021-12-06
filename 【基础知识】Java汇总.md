@@ -1,15 +1,15 @@
 ### Java 泛型（generics） 
 * 是 JDK 5 中引入的一个新特性, 泛型提供了编译时类型安全检测机制，该机制允许程序员在编译时检测到非法的类型。泛型的本质是参数化类型，也就是说所操作的数据类型被指定为一个参数。
 * Java 的泛型是伪泛型，这是因为 Java 在运行期间，所有的泛型信息都会被擦掉，这也就是通常所说类型擦除 。
-
-List<Integer> list = new ArrayList<>();
  
-list.add(12);
-//这里直接添加会报错
-list.add("a");
-Class<? extends List> clazz = list.getClass();
-Method add = clazz.getDeclaredMethod("add", Object.class);
-//但是通过反射添加是可以的
-//这就说明在运行期间所有的泛型信息都会被擦掉
-add.invoke(list, "kl");
-System.out.println(list);
+* List<Integer> list = new ArrayList<>();
+
+* list.add(12);
+* //这里直接添加会报错
+* list.add("a");
+* Class<? extends List> clazz = list.getClass();
+* Method add = clazz.getDeclaredMethod("add", Object.class);
+* //但是通过反射添加是可以的
+* //这就说明在运行期间所有的泛型信息都会被擦掉
+* add.invoke(list, "kl");
+* System.out.println(list);
